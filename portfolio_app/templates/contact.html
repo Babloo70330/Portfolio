@@ -1,0 +1,161 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babloo Kumar | Web Developer</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<!-- WhatsApp Floating Button -->
+<!-- <a href="https://wa.me/917033052409?text=Hi%20Babloo,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener">
+    <i class="fab fa-whatsapp"></i>
+</a> -->
+ <!-- ===== UPGRADED FLOATING CHATBOT ===== -->
+<div class="chatbot-container" id="chatbot">
+    <div class="chatbot-header">
+        <img src="https://i.ibb.co/6HyscSk/bot-icon.png" class="bot-avatar">
+        <div>
+            <h4>Babloo Assistant</h4>
+            <small id="chat-status">Online • Ready to help</small>
+        </div>
+        <i class="fas fa-times chat-close-btn" onclick="toggleChatbot()"></i>
+    </div>
+
+    <div class="chatbot-body" id="chatBody"></div>
+
+    <div class="typing-indicator" id="typingIndicator">
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="chat-quick-actions">
+        <button onclick="quickSend('I want to hire you')">💼 Hire You</button>
+        <button onclick="quickSend('Show me your resume')">📄 Resume</button>
+        <button onclick="quickSend('Show your projects')">💻 Projects</button>
+    </div>
+
+    <div class="chatbot-input-area">
+        <input type="text" id="chatInput" placeholder="Write a message..." 
+               onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<!-- Floating Chat Button -->
+<div class="chatbot-floating-btn" onclick="toggleChatbot()">
+    <i class="fas fa-comment"></i>
+</div>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Babloo<span>Portfolio</span></div>
+                <ul class="nav-links">
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'projects' %}">Projects</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+<section class="mh-get-touch">
+  <div class="mh-touch-wrapper">
+
+   <!-- LEFT : CONTACT INFO -->
+<div class="mh-touch-info">
+  <h2>Get In Touch</h2>
+  <p>Feel free to contact us anytime. We are happy to help you.</p>
+
+  <!-- LOCATION -->
+  <div class="mh-info-item">
+    <i class="fas fa-location-dot"></i>
+    <a href="https://www.google.com/maps/search/?api=1&query=Shree+Radha+Valley+Mathura+Uttar+Pradesh+281004"
+       target="_blank"
+       rel="noopener">
+      Shree Radha Valley, Mathura, Uttar Pradesh 281004
+    </a>
+  </div>
+
+  <!-- PHONE -->
+  <div class="mh-info-item">
+    <i class="fas fa-phone"></i>
+    <a href="tel:+917033052409">
+      +91 70330 52409
+    </a>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="mh-info-item">
+    <i class="fab fa-whatsapp"></i>
+    <a href="https://wa.me/917033052409?text=Hi%20Babloo,%20I%20want%20to%20connect%20with%20you"
+       target="_blank"
+       rel="noopener">
+      +91 70330 52409
+    </a>
+  </div>
+
+  <!-- EMAIL -->
+  <div class="mh-info-item">
+    <i class="fas fa-envelope"></i>
+    <a href="mailto:babloo.kumar70330@gmail.com">
+      babloo.kumar70330@gmail.com
+    </a>
+  </div>
+</div>
+
+    <!-- RIGHT FORM -->
+    <div class="mh-touch-form">
+      <form method="POST" action="#contact">
+        {% csrf_token %}
+
+        <div class="mh-form-group">{{ form.name }}</div>
+        <div class="mh-form-group">{{ form.email }}</div>
+        <div class="mh-form-group">{{ form.phone }}</div>
+        <div class="mh-form-group">{{ form.subject }}</div>
+        <div class="mh-form-group">{{ form.message }}</div>
+
+        <button type="submit" class="mh-submit-btn">
+          Send Message
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+     <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">Babloo<span>Portfolio</span></div>
+                <div class="social-links">
+                    <a href="https://github.com/Babloo70330" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="http://linkedin.com/in/babloo-kumar-032120256" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://x.com/iambabloohere?s=21" target="_blank" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/babloo.patel001" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Babloo Kumar. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

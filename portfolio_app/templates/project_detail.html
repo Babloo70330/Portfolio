@@ -1,0 +1,157 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babloo Kumar | Web Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<!-- WhatsApp Floating Button -->
+<!-- <a href="https://wa.me/917033052409?text=Hi%20Babloo,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener">
+    <i class="fab fa-whatsapp"></i>
+</a> -->
+ <!-- ===== UPGRADED FLOATING CHATBOT ===== -->
+<div class="chatbot-container" id="chatbot">
+    <div class="chatbot-header">
+        <img src="https://i.ibb.co/6HyscSk/bot-icon.png" class="bot-avatar">
+        <div>
+            <h4>Babloo Assistant</h4>
+            <small id="chat-status">Online • Ready to help</small>
+        </div>
+        <i class="fas fa-times chat-close-btn" onclick="toggleChatbot()"></i>
+    </div>
+
+    <div class="chatbot-body" id="chatBody"></div>
+
+    <div class="typing-indicator" id="typingIndicator">
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="chat-quick-actions">
+        <button onclick="quickSend('I want to hire you')">💼 Hire You</button>
+        <button onclick="quickSend('Show me your resume')">📄 Resume</button>
+        <button onclick="quickSend('Show your projects')">💻 Projects</button>
+    </div>
+
+    <div class="chatbot-input-area">
+        <input type="text" id="chatInput" placeholder="Write a message..." 
+               onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<!-- Floating Chat Button -->
+<div class="chatbot-floating-btn" onclick="toggleChatbot()">
+    <i class="fas fa-comment"></i>
+</div>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Babloo<span>Portfolio</span></div>
+                <ul class="nav-links">
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'projects' %}">Projects</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+<!-- ===== PROJECT DETAIL SECTION (IMPROVED UI) ===== -->
+<section class="wdx-project-detail">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <div class="wdx-project-breadcrumb">
+      <a href="{% url 'index' %}">Home</a>
+      <span>/</span>
+      <a href="{% url 'projects' %}">Projects</a>
+      <span>/</span>
+      <strong>{{ project.title }}</strong>
+    </div>
+
+    <div class="wdx-project-detail-card">
+
+      <!-- Left -->
+      <div class="wdx-project-detail-left">
+        <div class="wdx-project-icon">
+          <i class="fas {{ project.icon_class }}"></i>
+        </div>
+
+        <h1 class="wdx-project-title">
+          {{ project.title }}
+        </h1>
+
+        <p class="wdx-project-desc">
+          {{ project.description }}
+        </p>
+
+        <div class="wdx-project-actions">
+          <a href="{% url 'projects' %}" class="wdx-proj-btn wdx-btn-outline">
+            ← Back to Projects
+          </a>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="wdx-project-detail-right">
+        <ul class="wdx-project-meta">
+          <li>
+            <i class="fas fa-calendar"></i>
+            <span>Created</span>
+            <strong>{{ project.created_at|date:"M Y" }}</strong>
+          </li>
+
+          <li>
+            <i class="fas fa-code"></i>
+            <span>Category</span>
+            <strong>Web Development</strong>
+          </li>
+
+          <li>
+            <i class="fas fa-layer-group"></i>
+            <span>Type</span>
+            <strong>Dynamic Project</strong>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">Babloo<span>Portfolio</span></div>
+                <div class="social-links">
+                    <a href="https://github.com/Babloo70330" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="http://linkedin.com/in/babloo-kumar-032120256" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://x.com/iambabloohere?s=21" target="_blank" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/babloo.patel001" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Babloo Kumar. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

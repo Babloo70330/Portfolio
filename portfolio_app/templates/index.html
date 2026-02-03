@@ -1,0 +1,850 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babloo Kumar | Web Developer</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<!-- WhatsApp Floating Button -->
+<!-- <a href="https://wa.me/917033052409?text=Hi%20Babloo,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener">
+    <i class="fab fa-whatsapp"></i>
+</a> -->
+ <!-- ===== UPGRADED FLOATING CHATBOT ===== -->
+<div class="chatbot-container" id="chatbot">
+    <div class="chatbot-header">
+        <img src="https://i.ibb.co/6HyscSk/bot-icon.png" class="bot-avatar">
+        <div>
+            <h4>Babloo Assistant</h4>
+            <small id="chat-status">Online • Ready to help</small>
+        </div>
+        <i class="fas fa-times chat-close-btn" onclick="toggleChatbot()"></i>
+    </div>
+
+    <div class="chatbot-body" id="chatBody"></div>
+
+    <div class="typing-indicator" id="typingIndicator">
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="chat-quick-actions">
+        <button onclick="quickSend('I want to hire you')">💼 Hire You</button>
+        <button onclick="quickSend('Show me your resume')">📄 Resume</button>
+        <button onclick="quickSend('Show your projects')">💻 Projects</button>
+    </div>
+
+    <div class="chatbot-input-area">
+        <input type="text" id="chatInput" placeholder="Write a message..." 
+               onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<!-- Floating Chat Button -->
+<div class="chatbot-floating-btn" onclick="toggleChatbot()">
+    <i class="fas fa-comment"></i>
+</div>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Babloo<span>Portfolio</span></div>
+                <ul class="nav-links">
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'projects' %}">Projects</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+
+<!-- ===== HERO SECTION START ===== -->
+<section class="bk-hero" id="home">
+  <div class="bk-hero-container">
+    
+    <!-- Left Content -->
+    <div class="bk-hero-left">
+      <span class="bk-hero-badge">👋 Hi, I'm</span>
+      <h1 class="bk-hero-title">
+        Babloo <span>Kumar</span>
+      </h1>
+      <h2 class="bk-hero-subtitle">
+        <span id="bk-typed-text"></span>
+        <span class="bk-typed-cursor">|</span>
+      </h2>
+
+      <p class="bk-hero-desc">
+        I build modern, responsive and high-performing web applications using 
+        Django, JavaScript, and clean UI/UX principles. Let’s create something amazing together.
+      </p>
+
+      <div class="bk-hero-actions">
+        <a href="{% url 'projects' %}" class="bk-btn bk-btn-primary">View Projects</a>
+        <a href="{% url 'contact' %}" class="bk-btn bk-btn-outline">Contact Me</a>
+      </div>
+
+      <div class="bk-hero-socials">
+        <span>Follow me:</span>
+        <a href="https://github.com/Babloo70330" target="_blank" aria-label="Github"><i class="fab fa-github" ></i></a>
+        <a href="http://linkedin.com/in/babloo-kumar-032120256" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://x.com/iambabloohere?s=21" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+
+    <!-- Right Content / Image -->
+    <div class="bk-hero-right">
+      <div class="bk-hero-blob">
+        <div class="bk-hero-photo">
+           <img src="{% static 'img/1.jpg' %}" alt="Babloo Kumar - Web Developer">
+        </div>
+        <div class="bk-hero-tag-card bk-hero-card-top">
+          <span>💻 Full Stack Developer</span>
+        </div>
+        <div class="bk-hero-tag-card bk-hero-card-bottom">
+          <span>⚡ Django | JS | React</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<script>
+    // ===== Simple Typing Effect for Subtitle =====
+document.addEventListener("DOMContentLoaded", function () {
+  const phrases = [
+    "Full Stack Web Developer",
+    "Django & JavaScript Specialist",
+    "Freelance Web Developer",
+    "Building Modern Web Apps"
+  ];
+
+  const typedTextSpan = document.getElementById("bk-typed-text");
+  let phraseIndex = 0;
+  let charIndex = 0;
+  let typingDelay = 80;
+  let erasingDelay = 50;
+  let newPhraseDelay = 1200; // pause at end
+
+  function type() {
+    if (!typedTextSpan) return;
+
+    if (charIndex < phrases[phraseIndex].length) {
+      typedTextSpan.textContent += phrases[phraseIndex].charAt(charIndex);
+      charIndex++;
+      setTimeout(type, typingDelay);
+    } else {
+      setTimeout(erase, newPhraseDelay);
+    }
+  }
+
+  function erase() {
+    if (!typedTextSpan) return;
+
+    if (charIndex > 0) {
+      typedTextSpan.textContent = phrases[phraseIndex].substring(0, charIndex - 1);
+      charIndex--;
+      setTimeout(erase, erasingDelay);
+    } else {
+      phraseIndex++;
+      if (phraseIndex >= phrases.length) phraseIndex = 0;
+      setTimeout(type, 300);
+    }
+  }
+
+  if (phrases.length) {
+    setTimeout(type, 600);
+  }
+});
+
+</script>
+
+<!-- ===== HERO SECTION END ===== -->
+
+
+    <!-- Hero Section -->
+    <!-- <section class="hero" id="home">
+        <div class="container">
+            <h1>Babloo Kumar</h1>
+            <p>Full Stack Web Developer specializing in creating dynamic, responsive web applications with modern technologies.</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+
+                    <h2>Hi, I'm Babloo Kumar</h2>
+
+<p>
+I'm a dedicated Full-Stack Developer with 1.5+ years of hands-on experience building modern, scalable, and responsive web applications. I enjoy turning ideas into real-world digital products using clean code and practical solutions.
+</p>
+
+<p>
+I specialize in front-end development with HTML, CSS, JavaScript, and modern frameworks, along with back-end development using Django, Node.js, and RESTful APIs. I focus on writing maintainable code, optimizing performance, and delivering smooth user experiences across all devices.
+</p>
+
+<p>
+I believe good software is not just about functionality — it’s about usability, performance, and long-term scalability. My goal is to build reliable web solutions that help businesses grow and users enjoy seamless interactions.
+</p>
+
+ 
+
+                      
+                </div>
+                <div class="about-image">
+                    <img src="{% static 'img/me.jpg' %}" alt="Babloo Kumar" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCE / CAREER TIMELINE (VERTICAL ARROW) ===== -->
+<section class="career-section" id="experience">
+    <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <p class="career-subtitle">
+            A visual timeline of my career journey – where I worked, what I did, and when.
+        </p>
+
+        <div class="career-timeline">
+                        <div class="career-heli">🚁</div>
+
+
+            <!-- STEP 1 -->
+            <div class="career-step">
+                <div class="career-content">
+                    <span class="career-period">Apr 2025 – Present</span>
+                    <h3 class="career-role">Full Stack Developer</h3>
+                    <p class="career-company">IT Kalka Solutions</p>
+                    <p class="career-desc">
+                        Contributed to full-stack development by resolving responsive UI issues, integrating back-end logic, and transforming designs into functional web solutions.
+                     </p>
+                </div>
+                <div class="career-node">
+                    <div class="career-dot"></div>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="career-step">
+                <div class="career-node">
+                    <div class="career-dot"></div>
+                </div>
+                <div class="career-content">
+                    <span class="career-period">Jan 2025 – Apr2025</span>
+                    <h3 class="career-role">Web Developer</h3>
+                    <p class="career-company">Raah Education</p>
+                    <p class="career-desc">
+                        Worked on web applications using Django & React, integrated APIs, and supported deployment processes.
+                     </p>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="career-step">
+                <div class="career-content">
+                    <span class="career-period">March 2023 – July 2023</span>
+                    <h3 class="career-role">Teaching Assistant</h3>
+                    <p class="career-company">Coding Ninjas</p>
+                    <p class="career-desc">
+ Assisted students in learning Java and Data Structures & Algorithms, clarifying concepts, solving problems, and supporting their academic progress. 
+                   </p>
+                </div>
+                <div class="career-node">
+                    <div class="career-dot"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const heli = document.querySelector(".career-heli");
+    const timeline = document.querySelector(".career-timeline");
+
+    if (!heli || !timeline) return;
+
+    let currentY = 0;
+    let targetY = 0;
+
+    function animateHeli() {
+        // smooth easing
+        currentY += (targetY - currentY) * 0.08;
+        heli.style.transform = `translate(-50%, ${currentY}px)`;
+        requestAnimationFrame(animateHeli);
+    }
+
+    animateHeli();
+
+    window.addEventListener("scroll", () => {
+
+        const rect = timeline.getBoundingClientRect();
+        const maxMove = timeline.offsetHeight - heli.offsetHeight;
+
+        // before timeline → stay at top
+        if (rect.top >= 0) {
+            targetY = 0;
+            return;
+        }
+
+        // after timeline → stay at bottom
+        if (Math.abs(rect.top) >= maxMove) {
+            targetY = maxMove;
+            return;
+        }
+
+        // inside timeline
+        targetY = Math.min(maxMove, Math.max(0, Math.abs(rect.top)));
+    });
+
+});
+</script>
+
+
+
+<div class="wdx-proj-wrapper" id="projects">
+  <div class="wdx-proj-container">
+
+    <div class="wdx-proj-header">
+      <h2>My Projects</h2>
+      <p>Some of my selected web development works</p>
+    </div>
+
+    <div class="wdx-proj-grid">
+
+      {% for project in projects %}
+      <div class="wdx-proj-card">
+
+        <div class="wdx-proj-media">
+          <i class="fas {{ project.icon_class }}"></i>
+        </div>
+
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description|truncatechars:90 }}</p>
+
+         
+        <a href="{% if project.project_link %}{{ project.project_link }}{% else %}{% url 'project_detail' project.slug %}{% endif %}"
+   class="wdx-proj-btn" class="wdx-proj-btn"
+   {% if project.project_link %}target="_blank" rel="noopener"{% endif %}>
+    
+   View More
+</a>
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="{% url 'projects' %}" class="wdx-proj-btn">
+            View All Projects
+        </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+ <!-- ===== UNIQUE SERVICES SECTION ===== -->
+<section class="bk-services-unique" id="services">
+    <div class="container">
+        <div class="bk-services-header">
+            <h2 class="section-title">What I Can Do For You</h2>
+            <p class="bk-services-tagline">
+                From idea to deployment, I help you build digital products that are fast, modern and scalable.
+            </p>
+        </div>
+
+        <div class="bk-services-layout">
+            <!-- Left: Service Pills -->
+            <div class="bk-services-list">
+                <button class="bk-service-pill active"
+                        data-title="Website Development"
+                        data-desc="Custom, responsive and high-performance websites built with clean, scalable code and modern best practices."
+                        data-points="Responsive layouts;Pixel-perfect implementation;Fast loading & optimized assets">
+                    <span class="pill-icon">
+                        <i class="fas fa-code"></i>
+                    </span>
+                    <span class="pill-text">
+                        <span class="pill-label">Primary Service</span>
+                        <span class="pill-title">Website Development</span>
+                    </span>
+                </button>
+
+                <button class="bk-service-pill"
+                        data-title="UI / UX Design"
+                        data-desc="User-focused design that feels intuitive, looks beautiful and supports your business goals."
+                        data-points="Wireframes & prototypes;Clean modern UI;Mobile-first design approach">
+                    <span class="pill-icon">
+                        <i class="fas fa-object-group"></i>
+                    </span>
+                    <span class="pill-text">
+                        <span class="pill-label">Design & Experience</span>
+                        <span class="pill-title">UI / UX Design</span>
+                    </span>
+                </button>
+
+                <button class="bk-service-pill"
+                        data-title="API Integration"
+                        data-desc="Seamless integration of payment gateways, third-party APIs and external services into your application."
+                        data-points="REST & JSON APIs;Payment & auth systems;Third-party service integration">
+                    <span class="pill-icon">
+                        <i class="fas fa-plug"></i>
+                    </span>
+                    <span class="pill-text">
+                        <span class="pill-label">Connect Everything</span>
+                        <span class="pill-title">API Integration</span>
+                    </span>
+                </button>
+
+                <button class="bk-service-pill"
+                        data-title="Backend Development"
+                        data-desc="Secure and scalable backend systems using Django and Node.js with clean architecture."
+                        data-points="RESTful APIs;Authentication & security;Database design & logic">
+                    <span class="pill-icon">
+                        <i class="fas fa-server"></i>
+                    </span>
+                    <span class="pill-text">
+                        <span class="pill-label">Logic & Data</span>
+                        <span class="pill-title">Backend Development</span>
+                    </span>
+                </button>
+
+                <button class="bk-service-pill"
+                        data-title="SEO Optimization"
+                        data-desc="Technical and on-page SEO to improve discoverability, ranking and overall performance."
+                        data-points="Page speed improvements;On-page SEO structure;SEO-friendly code">
+                    <span class="pill-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </span>
+                    <span class="pill-text">
+                        <span class="pill-label">Grow Organically</span>
+                        <span class="pill-title">SEO Optimization</span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Right: Details Panel -->
+            <div class="bk-service-details-card">
+                <div class="bk-service-chip">Selected Service</div>
+                <h3 id="bk-service-title">Website Development</h3>
+                <p id="bk-service-desc">
+                    Custom, responsive and high-performance websites built with clean, scalable code and modern best practices.
+                </p>
+
+                <ul id="bk-service-points" class="bk-service-points">
+                    <li>Responsive layouts</li>
+                    <li>Pixel-perfect implementation</li>
+                    <li>Fast loading & optimized assets</li>
+                </ul>
+
+                <div class="bk-service-meta">
+                    <span><i class="far fa-clock"></i> Typically 1–4 weeks</span>
+                    <span><i class="fas fa-globe"></i> Remote-friendly</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+ 
+
+<!-- ===== TECH STACK SECTION (TREE UI) ===== -->
+<section class="tech-stack tech-stack-tree" id="techstack">
+    <div class="container">
+        <h2 class="section-title">Tech Stack</h2>
+
+        <!-- Root Node -->
+        <div class="tech-tree-root">
+            <span>Tech Stack</span>
+        </div>
+
+        <!-- Branches -->
+        <div class="tech-tree-row">
+
+            <!-- Frontend Branch -->
+            <div class="tech-branch">
+                <h3 class="tech-branch-title">Frontend</h3>
+                <div class="tech-branch-children">
+                     <div class="tech-node" data-name="React">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="React">
+                        <span>HTML</span>
+                    </div>
+                     <div class="tech-node" data-name="React">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="React">
+                        <span>CSS</span>
+                    </div>
+
+                    <div class="tech-node" data-name="React">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+                        <span>React</span>
+                    </div>
+
+                    <div class="tech-node" data-name="JavaScript">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                        <span>JavaScript</span>
+                    </div>
+
+                    <div class="tech-node" data-name="Tailwind CSS">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" width="60" alt="Tailwind CSS" />
+                        <span>Tailwind</span>
+                    </div>
+
+                    <div class="tech-node" data-name="Bootstrap">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap">
+                        <span>Bootstrap</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Backend Branch -->
+            <div class="tech-branch">
+                <h3 class="tech-branch-title">Backend</h3>
+                <div class="tech-branch-children">
+
+                    <div class="tech-node" data-name="Django">
+                        <img src="{% static 'img/django.jpg' %}" alt="Django">
+                        <span>Django</span>
+                    </div>
+
+                    <div class="tech-node" data-name="Node.js">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+                        <span>Node.js</span>
+                    </div>
+
+                    <div class="tech-node" data-name="MySQL">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+                        <span>MySQL</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Tools Branch -->
+            <div class="tech-branch">
+                <h3 class="tech-branch-title">Tools</h3>
+                <div class="tech-branch-children">
+
+                    <div class="tech-node" data-name="Git">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+                        <span>Git</span>
+                    </div>
+
+                        <div class="tech-node" data-name="Git">
+                        <img src="{% static 'img/OIP.webp' %}" alt="Vs Code">
+                        <span>Vs Code</span>
+                    </div>
+                    <div class="tech-node" data-name="Postman">
+    <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="Postman">
+    <span>Postman</span>
+</div>
+<div class="tech-node" data-name="Docker">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
+    <span>Docker</span>
+</div>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- ===== RESUME / DOWNLOAD SECTION ===== -->
+<section class="resume-section" id="resume">
+    <div class="container">
+        <div class="resume-wrapper">
+            <div class="resume-text">
+                <h2 class="resume-title">Resume</h2>
+                <p class="resume-subtitle">
+                    Want a quick overview of my skills, experience and projects?
+                    Download my resume or view it online.
+                </p>
+
+                <ul class="resume-highlights">
+                    <li>3+ years of web development experience</li>
+                    <li>Full Stack: Django, JavaScript, React</li>
+                    <li>Hands-on client & freelance projects</li>
+                </ul>
+
+                <div class="resume-actions">
+                    <!-- Download button (Django static) -->
+                    <a href="{% static 'resume/Babloo_webdeveloper.pdf' %}" 
+                       class="resume-btn resume-btn-primary"
+                       download>
+                        <i class="fas fa-download"></i>
+                        Download Resume (PDF)
+                    </a>
+
+                    <!-- View online button -->
+                    <a href="{% static 'resume/Babloo_webdeveloper.pdf' %}" 
+                       class="resume-btn resume-btn-outline"
+                       target="_blank" rel="noopener">
+                        <i class="fas fa-eye"></i>
+                        View Online
+                    </a>
+                </div>
+            </div>
+
+            <div class="resume-preview">
+                <div class="resume-card">
+                    <div class="resume-card-header">
+                        <span class="resume-chip">PDF</span>
+                        <span class="resume-name">Babloo Kumar – Resume</span>
+                    </div>
+                   <div class="resume-card-body">
+
+    <!-- Header lines (Name & Role) -->
+    <div class="resume-line big"></div>
+    <div class="resume-line mid"></div>
+
+    <!-- Summary -->
+    <div class="resume-line"></div>
+    <div class="resume-line"></div>
+
+    <!-- Experience -->
+    <div class="resume-line title"></div>
+    <div class="resume-line"></div>
+    <div class="resume-line short"></div>
+
+    <!-- Projects -->
+    <div class="resume-line title"></div>
+    <div class="resume-line"></div>
+    <div class="resume-line mid"></div>
+
+    <!-- Skills -->
+    <div class="resume-line title"></div>
+    <div class="resume-line short"></div>
+    <div class="resume-line short"></div>
+
+</div>
+
+                    <div class="resume-card-footer">
+                         <span class="resume-format">Updated: 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .resume-card-body {
+    padding: 20px;
+}
+
+.resume-line {
+    height: 10px;
+    width: 100%;
+    background: linear-gradient(
+        90deg,
+        #e0e0e0 25%,
+        #f5f5f5 37%,
+        #e0e0e0 63%
+    );
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+/* Size variations */
+.resume-line.big {
+    height: 16px;
+    width: 70%;
+}
+
+.resume-line.mid {
+    width: 55%;
+}
+
+.resume-line.short {
+    width: 35%;
+}
+
+.resume-line.title {
+    width: 45%;
+    height: 12px;
+    margin-top: 18px;
+}
+
+/* shimmer animation */
+@keyframes shimmer {
+    0% {
+        background-position: -400px 0;
+    }
+    100% {
+        background-position: 400px 0;
+    }
+}
+.resume-card-body:hover {
+    filter: blur(0);
+}
+
+.resume-card-body {
+    filter: blur(0.3px);
+    transition: 0.3s ease;
+}
+
+</style>
+
+<section class="mh-get-touch">
+  <div class="mh-touch-wrapper">
+
+   <!-- LEFT : CONTACT INFO -->
+<div class="mh-touch-info">
+  <h2>Get In Touch</h2>
+  <p>Feel free to contact us anytime. We are happy to help you.</p>
+
+  <!-- LOCATION -->
+  <div class="mh-info-item">
+    <i class="fas fa-location-dot"></i>
+    <a href="https://www.google.com/maps/search/?api=1&query=Shree+Radha+Valley+Mathura+Uttar+Pradesh+281004"
+       target="_blank"
+       rel="noopener">
+      Shree Radha Valley, Mathura, Uttar Pradesh 281004
+    </a>
+  </div>
+
+  <!-- PHONE -->
+  <div class="mh-info-item">
+    <i class="fas fa-phone"></i>
+    <a href="tel:+917033052409">
+      +91 70330 52409
+    </a>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="mh-info-item">
+    <i class="fab fa-whatsapp"></i>
+    <a href="https://wa.me/917033052409?text=Hi%20Babloo,%20I%20want%20to%20connect%20with%20you"
+       target="_blank"
+       rel="noopener">
+      +91 70330 52409
+    </a>
+  </div>
+
+  <!-- EMAIL -->
+  <div class="mh-info-item">
+    <i class="fas fa-envelope"></i>
+    <a href="mailto:babloo.kumar70330@gmail.com">
+      babloo.kumar70330@gmail.com
+    </a>
+  </div>
+</div>
+
+    <!-- RIGHT FORM -->
+    <div class="mh-touch-form">
+      <form method="POST" action="#contact">
+        {% csrf_token %}
+
+        <div class="mh-form-group">{{ form.name }}</div>
+        <div class="mh-form-group">{{ form.email }}</div>
+        <div class="mh-form-group">{{ form.phone }}</div>
+        <div class="mh-form-group">{{ form.subject }}</div>
+        <div class="mh-form-group">{{ form.message }}</div>
+
+        <button type="submit" class="mh-submit-btn">
+          Send Message
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const pills = document.querySelectorAll(".bk-service-pill");
+
+    const titleEl  = document.getElementById("bk-service-title");
+    const descEl   = document.getElementById("bk-service-desc");
+    const pointsEl = document.getElementById("bk-service-points");
+
+    pills.forEach(pill => {
+        pill.addEventListener("click", function () {
+
+            // remove active from all
+            pills.forEach(p => p.classList.remove("active"));
+            this.classList.add("active");
+
+            // get data attributes
+            const title  = this.getAttribute("data-title");
+            const desc   = this.getAttribute("data-desc");
+            const points = this.getAttribute("data-points").split(";");
+
+            // update right panel
+            titleEl.textContent = title;
+            descEl.textContent  = desc;
+
+            // update points
+            pointsEl.innerHTML = "";
+            points.forEach(point => {
+                const li = document.createElement("li");
+                li.textContent = point;
+                pointsEl.appendChild(li);
+            });
+
+        });
+    });
+
+});
+</script>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">Babloo<span>Portfolio</span></div>
+                <div class="social-links">
+                    <a href="https://github.com/Babloo70330" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="http://linkedin.com/in/babloo-kumar-032120256" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://x.com/iambabloohere?s=21" target="_blank" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/babloo.patel001" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Babloo Kumar. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>
